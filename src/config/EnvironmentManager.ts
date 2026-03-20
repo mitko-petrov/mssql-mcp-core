@@ -363,7 +363,7 @@ export class EnvironmentManager {
           user: env.username,
           password: env.password,
           options: {
-            encrypt: false,
+            encrypt: process.env.ENCRYPT === 'true',
             trustServerCertificate: env.trustServerCertificate ?? false,
           },
         },
@@ -393,7 +393,7 @@ export class EnvironmentManager {
         config: {
           ...baseConfig,
           options: {
-            encrypt: false,
+            encrypt: process.env.ENCRYPT === 'true',
             trustServerCertificate: env.trustServerCertificate ?? false,
           },
           authentication: {
